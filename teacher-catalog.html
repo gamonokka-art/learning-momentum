@@ -42,6 +42,16 @@ footer{text-align:center;color:#607188;font-size:13px;padding:0 16px 28px}
 <p>Standard・Advancedの目次、各セット、復習テストのリンクをすぐに共有できます。</p>
 </header>
 <main>
+<section class="card" aria-labelledby="distribution-title">
+<h2 id="distribution-title">Standard専用目次付き配布版</h2>
+<p class="note">Standard修了者に、全27教材の復習用目次を共有できます。</p>
+<div class="url" id="distribution-url"></div>
+<div class="actions">
+<button type="button" id="copy-distribution">配布版URLをコピー</button>
+<a id="distribution-preview" class="button-link secondary" href="./standard/?view=distribution" target="_blank" rel="noopener noreferrer">配布版を確認 ↗</a>
+</div>
+<p id="distribution-status" class="status" role="status" aria-live="polite"></p>
+</section>
 <section class="card" aria-labelledby="index-title">
 <h2 id="index-title">コースの目次を送る</h2>
 <p class="note">目次には全20セットへのリンクがあり、生徒さんが自由に問題を選べます。</p>
@@ -118,6 +128,11 @@ async function copy(text,success,target=status){
   target.textContent=success;
  }catch(e){target.textContent='コピーできませんでした。表示されたURLを選択してコピーしてください。';}
 }
+const distributionPreview=document.getElementById('distribution-preview');
+const distributionUrl=new URL(distributionPreview.getAttribute('href'),base).href;
+document.getElementById('distribution-url').textContent=distributionUrl;
+const distributionStatus=document.getElementById('distribution-status');
+document.getElementById('copy-distribution').addEventListener('click',()=>copy(distributionUrl,'配布版URLをコピーしました。',distributionStatus));
 document.getElementById('copy-index').addEventListener('click',()=>copy(indexUrl(),'目次URLをコピーしました。',indexStatus));
 document.getElementById('copy-index-message').addEventListener('click',()=>{
  const name=indexCourse.value==='standard'?'Standard':'Advanced';
